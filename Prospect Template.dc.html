@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:auto; scroll-padding-top:92px; }
+  body{ margin:0; background:#0d0b0a; font-family:'Jost',sans-serif; -webkit-font-smoothing:antialiased; }
+  a{ color:#b0894d; text-decoration:none; }
+  a:hover{ opacity:.82; }
+  input{ font-family:'Jost',sans-serif; }
+  @keyframes tFadeUp{ from{ opacity:0; transform:translateY(26px);} to{ opacity:1; transform:none;} }
+  @keyframes tGrow{ from{ transform:scaleX(0);} to{ transform:scaleX(1);} }
+  @keyframes tKen{ from{ transform:scale(1.08);} to{ transform:scale(1);} }
+  @keyframes tFloat{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(9px);} }
+</style>
+</helmet>
+<div style="overflow-x:hidden; background:{{ cCream }};">
+
+  <nav id="tNav" style="position:fixed; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:space-between; padding:22px clamp(20px,5vw,64px); transition:background .45s ease, padding .45s ease, box-shadow .45s ease;">
+    <a href="#top" style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:24px; letter-spacing:.24em; color:#fff; padding-left:.24em;">{{ bName }}</a>
+    <div style="display:flex; align-items:center; gap:clamp(18px,2.4vw,40px);">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+        <a href="{{ n.href }}" onClick="{{ closeNav }}" data-navlink style="display:none; color:#f7f2ea; font-size:13px; letter-spacing:.2em; text-transform:uppercase; font-weight:400;">{{ n.label }}</a>
+      </sc-for>
+      <a href="{{ ctaUrl }}" target="_blank" rel="noopener" data-navcta style="display:none; align-items:center; padding:12px 26px; border:1px solid {{ cGold }}; color:#f7f2ea; font-size:12px; letter-spacing:.22em; text-transform:uppercase;">{{ ctaShort }}</a>
+      <button onClick="{{ toggleNav }}" aria-label="Menu" data-navburger style="display:flex; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;">
+        <span style="width:26px; height:1.5px; background:#fff; display:block;"></span>
+        <span style="width:26px; height:1.5px; background:#fff; display:block;"></span>
+      </button>
+    </div>
+  </nav>
+
+  <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:70; background:rgba(10,9,8,.97); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px;">
+      <button onClick="{{ closeNav }}" aria-label="Close" style="position:absolute; top:26px; right:26px; background:none; border:none; color:#f7f2ea; font-size:34px; font-weight:300; cursor:pointer; line-height:1;">&times;</button>
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+        <a href="{{ n.href }}" onClick="{{ closeNav }}" style="font-family:{{ fDisplay }}; color:#f7f2ea; font-size:32px; letter-spacing:.04em;">{{ n.label }}</a>
+      </sc-for>
+      <a href="{{ ctaUrl }}" target="_blank" rel="noopener" style="margin-top:8px; padding:15px 40px; border:1px solid {{ cGold }}; color:#f7f2ea; font-size:13px; letter-spacing:.24em; text-transform:uppercase;">{{ ctaLabel }}</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showSwitchers }}" hint-placeholder-val="{{ true }}">
+  <div style="position:fixed; z-index:80; bottom:18px; right:18px; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+    <sc-if value="{{ switchOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-direction:column; gap:16px; width:252px; max-width:92vw; background:rgba(11,9,8,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:16px;">
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <span style="font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#8a8580;">Niche</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <sc-for list="{{ presetOptions }}" as="p" hint-placeholder-count="4">
+              <button onClick="{{ p.on }}" style="border:1px solid rgba(255,255,255,.14); cursor:pointer; border-radius:999px; padding:7px 13px; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:.05em; white-space:nowrap; background:{{ p.bg }}; color:{{ p.col }}; transition:background .25s,color .25s;">{{ p.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <span style="font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#8a8580;">Hero Layout</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <sc-for list="{{ heroOptions }}" as="h" hint-placeholder-count="4">
+              <button onClick="{{ h.on }}" style="border:1px solid rgba(255,255,255,.14); cursor:pointer; border-radius:999px; padding:7px 13px; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:.05em; white-space:nowrap; background:{{ h.bg }}; color:{{ h.col }}; transition:background .25s,color .25s;">{{ h.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <button onClick="{{ toggleSwitch }}" style="display:flex; align-items:center; gap:9px; cursor:pointer; border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:9px 16px; background:rgba(11,9,8,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:#f7f2ea; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:.08em; white-space:nowrap;">
+      <span style="width:7px; height:7px; border-radius:50%; background:{{ cGold }}; display:block;"></span>
+      {{ switchSummary }}
+    </button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ heroA }}" hint-placeholder-val="{{ true }}">
+  <header id="top" style="position:relative; min-height:100svh; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+    <div style="position:absolute; inset:0; animation:tKen 8s ease-out forwards;">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ heroImgA }}" alt="{{ heroAltA }}" style="width:100%; height:100%; object-fit:cover; object-position:center 40%;">
+    </div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,9,8,.62) 0%, rgba(10,9,8,.28) 34%, rgba(10,9,8,.36) 64%, rgba(10,9,8,.86) 100%);"></div>
+    <div style="position:relative; z-index:2; text-align:center; padding:104px 24px 0; padding-bottom:{{ heroPadB }}; color:#fff; max-width:1000px;">
+      <div style="font-size:12px; letter-spacing:.44em; text-transform:uppercase; color:{{ cGoldL }}; margin-bottom:26px; animation:tFadeUp .9s .1s both;">{{ heroKicker }}</div>
+      <h1 data-heroh1 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(64px,15vw,200px); line-height:.9; letter-spacing:{{ dispLs }}; text-transform:{{ dispTt }}; margin:0; animation:tFadeUp 1.1s .2s both;">{{ bName }}</h1>
+      <p style="font-family:{{ fSerif }}; font-size:clamp(19px,2.4vw,27px); font-style:italic; color:rgba(255,255,255,.9); max-width:600px; margin:30px auto 0; line-height:1.5; animation:tFadeUp 1.1s .38s both;">{{ bTagline }}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:42px; animation:tFadeUp 1.1s .52s both;">
+        <a href="{{ ctaUrl }}" target="_blank" rel="noopener" style="padding:16px 40px; background:{{ cGold }}; color:#0d0b0a; font-size:13px; letter-spacing:.22em; text-transform:uppercase; font-weight:500;">{{ ctaLabel }}</a>
+        <a href="#catalog" style="padding:16px 40px; border:1px solid rgba(255,255,255,.55); color:#fff; font-size:13px; letter-spacing:.22em; text-transform:uppercase;">{{ ctaSecondary }}</a>
+      </div>
+    </div>
+  </header>
+  </sc-if>
+
+  <sc-if value="{{ heroB }}" hint-placeholder-val="{{ false }}">
+  <header id="top" data-herob style="position:relative; min-height:100svh; display:grid; grid-template-columns:1fr; overflow:hidden; background:{{ cDark }};">
+    <div style="position:relative; z-index:2; display:flex; flex-direction:column; justify-content:center; padding:clamp(40px,7vw,100px); padding-bottom:{{ heroPadBSplit }}; color:#f7f2ea;">
+      <div style="font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:{{ cGoldL }}; margin-bottom:28px; animation:tFadeUp .9s .1s both;">{{ heroKicker }}</div>
+      <h1 data-heroh1 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(58px,10vw,140px); line-height:.86; letter-spacing:{{ dispLs }}; text-transform:{{ dispTt }}; margin:0; animation:tFadeUp 1.1s .2s both;">{{ bName }}</h1>
+      <div style="width:64px; height:2px; background:{{ cGold }}; margin:34px 0; transform-origin:left; animation:tGrow 1s .5s both;"></div>
+      <p style="font-family:{{ fSerif }}; font-size:clamp(19px,2.3vw,26px); font-style:italic; color:rgba(247,242,234,.82); max-width:440px; margin:0; line-height:1.55; animation:tFadeUp 1.1s .4s both;">{{ bTagline }}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:44px; animation:tFadeUp 1.1s .56s both;">
+        <a href="{{ ctaUrl }}" target="_blank" rel="noopener" style="padding:16px 40px; background:{{ cGold }}; color:#0d0b0a; font-size:13px; letter-spacing:.22em; text-transform:uppercase; font-weight:500;">{{ ctaLabel }}</a>
+        <a href="#catalog" style="padding:16px 40px; border:1px solid rgba(255,255,255,.4); color:#fff; font-size:13px; letter-spacing:.22em; text-transform:uppercase;">{{ ctaSecondary }}</a>
+      </div>
+    </div>
+    <div data-herob-img style="position:relative; overflow:hidden; min-height:38vh;">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ heroImgB }}" alt="{{ heroAltB }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:tKen 8s ease-out forwards;">
+      <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(13,11,10,.5), rgba(13,11,10,0) 30%);"></div>
+    </div>
+  </header>
+  </sc-if>
+
+  <sc-if value="{{ heroC }}" hint-placeholder-val="{{ false }}">
+  <header id="top" style="position:relative; min-height:100svh; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+    <div style="position:absolute; inset:0; animation:tKen 8s ease-out forwards;">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ heroImgC }}" alt="{{ heroAltC }}" style="width:100%; height:100%; object-fit:cover; object-position:center 45%;">
+    </div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.12) 40%, rgba(30,24,18,.34) 100%);"></div>
+    <div data-heroc-panel style="position:relative; z-index:2; text-align:center; padding:clamp(30px,5vw,58px) 34px; color:{{ cInk }}; max-width:940px; margin-top:40px; margin-bottom:{{ heroPadC }}; background:rgba(255,255,255,.74); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);">
+      <div style="font-size:12px; letter-spacing:.44em; text-transform:uppercase; color:{{ cGold }}; margin-bottom:22px; animation:tFadeUp .9s .1s both;">{{ heroKicker }}</div>
+      <h1 data-heroh1 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(56px,12vw,166px); line-height:.9; letter-spacing:{{ dispLs }}; text-transform:{{ dispTt }}; margin:0; color:{{ cInk }}; animation:tFadeUp 1.1s .2s both;">{{ bName }}</h1>
+      <p style="font-family:{{ fSerif }}; font-size:clamp(19px,2.4vw,27px); font-style:italic; color:{{ cBody }}; max-width:560px; margin:26px auto 0; line-height:1.5; animation:tFadeUp 1.1s .38s both;">{{ bTagline }}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:38px; animation:tFadeUp 1.1s .52s both;">
+        <a href="{{ ctaUrl }}" target="_blank" rel="noopener" style="padding:16px 40px; background:{{ cDark }}; color:#f7f2ea; font-size:13px; letter-spacing:.22em; text-transform:uppercase; font-weight:500;">{{ ctaLabel }}</a>
+        <a href="#catalog" style="padding:16px 40px; border:1px solid rgba(23,19,15,.4); color:{{ cInk }}; font-size:13px; letter-spacing:.22em; text-transform:uppercase;">{{ ctaSecondary }}</a>
+      </div>
+    </div>
+  </header>
+  </sc-if>
+
+  <sc-if value="{{ heroD }}" hint-placeholder-val="{{ false }}">
+  <header id="top" style="position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden;">
+    <div style="position:absolute; inset:0; animation:tKen 8s ease-out forwards;">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ heroImgD }}" alt="{{ heroAltD }}" style="width:100%; height:100%; object-fit:cover; object-position:center 50%;">
+    </div>
+    <div style="position:absolute; inset:0; background:linear-gradient(65deg, rgba(10,9,8,.92) 0%, rgba(10,9,8,.5) 42%, rgba(10,9,8,.05) 74%);"></div>
+    <div style="position:relative; z-index:2; padding:clamp(40px,7vw,110px) clamp(40px,7vw,110px) clamp(110px,12vw,140px); color:#fff; max-width:840px;">
+      <div style="font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:{{ cGoldL }}; margin-bottom:22px; animation:tFadeUp .9s .1s both;">{{ heroKicker }}</div>
+      <h1 data-heroh1 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(58px,13vw,180px); line-height:.85; letter-spacing:{{ dispLs }}; text-transform:{{ dispTt }}; margin:0; animation:tFadeUp 1.1s .2s both;">{{ bName }}</h1>
+      <p style="font-family:{{ fSerif }}; font-size:clamp(19px,2.4vw,27px); font-style:italic; color:rgba(255,255,255,.9); max-width:500px; margin:28px 0 0; line-height:1.5; animation:tFadeUp 1.1s .38s both;">{{ bTagline }}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:40px; animation:tFadeUp 1.1s .52s both;">
+        <a href="{{ ctaUrl }}" target="_blank" rel="noopener" style="padding:16px 40px; background:{{ cGold }}; color:#0d0b0a; font-size:13px; letter-spacing:.22em; text-transform:uppercase; font-weight:500;">{{ ctaLabel }}</a>
+        <a href="#catalog" style="padding:16px 40px; border:1px solid rgba(255,255,255,.5); color:#fff; font-size:13px; letter-spacing:.22em; text-transform:uppercase;">{{ ctaSecondary }}</a>
+      </div>
+    </div>
+  </header>
+  </sc-if>
+
+  <section id="story" style="background:{{ cCream }}; padding:clamp(80px,12vh,150px) clamp(20px,6vw,90px);">
+    <div data-flexrow style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:clamp(40px,6vw,80px); align-items:center;">
+      <div data-reveal>
+        <div style="font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:{{ cGold }}; margin-bottom:22px;">{{ storyEyebrow }}</div>
+        <h2 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(34px,5vw,58px); line-height:1.08; margin:0 0 26px; color:{{ cInk }}; text-wrap:pretty;">{{ storyTitle }}</h2>
+        <sc-for list="{{ storyParas }}" as="p" hint-placeholder-count="3">
+          <p style="font-family:{{ fSerif }}; font-size:clamp(18px,2.1vw,23px); line-height:1.65; color:{{ cBody }}; margin:0 0 20px; text-wrap:pretty;">{{ p.t }}</p>
+        </sc-for>
+        <p style="font-family:{{ fSerif }}; font-style:italic; font-size:clamp(19px,2.2vw,24px); line-height:1.5; color:{{ cGold }}; margin:22px 0 0;">{{ storyPull }}</p>
+        <div style="display:flex; gap:44px; margin-top:44px; flex-wrap:wrap;">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+            <div>
+              <div style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:40px; color:{{ cInk }};">{{ s.v }}</div>
+              <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:{{ cMuted }}; margin-top:4px;">{{ s.l }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div data-reveal style="position:relative; display:flex; flex-direction:column; gap:clamp(14px,1.6vw,20px);">
+        <div style="position:relative;">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ storyImg1 }}" alt="{{ storyAlt1 }}" style="width:100%; height:clamp(300px,40vw,470px); object-fit:cover; display:block;">
+          <div style="position:absolute; bottom:-18px; right:-18px; background:{{ cDark }}; color:{{ cGoldL }}; padding:20px 26px; font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:22px; letter-spacing:.14em;">{{ bEst }}</div>
+        </div>
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ storyImg2 }}" alt="{{ storyAlt2 }}" style="width:100%; height:clamp(200px,24vw,290px); object-fit:cover; display:block;">
+      </div>
+    </div>
+  </section>
+
+  <section style="background:{{ cDark }}; padding:clamp(80px,12vh,150px) clamp(20px,6vw,90px); color:#f7f2ea;">
+    <div style="max-width:1240px; margin:0 auto;">
+      <div data-reveal style="text-align:center; margin-bottom:clamp(48px,7vw,80px);">
+        <div style="font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:{{ cGold }}; margin-bottom:18px;">{{ featEyebrow }}</div>
+        <h2 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(34px,5vw,60px); line-height:1.05; margin:0;">{{ featTitle }}</h2>
+      </div>
+      <div data-grid3 style="display:grid; grid-template-columns:1fr; gap:clamp(24px,3vw,40px);">
+        <sc-for list="{{ featured }}" as="f" hint-placeholder-count="3">
+          <button onClick="{{ openImg }}" data-img="{{ f.src }}" data-imgalt="{{ f.name }}" style="text-align:left; background:none; border:none; padding:0; cursor:pointer; color:inherit; display:block;">
+            <div style="overflow:hidden; margin-bottom:22px;">
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ f.src }}" alt="{{ f.name }}" style="width:100%; height:clamp(320px,34vw,440px); object-fit:cover; display:block; transition:transform .7s cubic-bezier(.2,.7,.2,1);" style-hover="transform:scale(1.05);">
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:14px; border-bottom:1px solid rgba(255,255,255,.22); padding-bottom:12px;">
+              <h3 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(20px,2.3vw,26px); margin:0; letter-spacing:.02em;">{{ f.name }}</h3>
+              <span style="font-family:{{ fDisplay }}; color:{{ cGoldL }}; font-size:20px; white-space:nowrap;">{{ f.price }}</span>
+            </div>
+            <p style="font-family:{{ fSerif }}; font-size:19px; line-height:1.5; color:rgba(247,242,234,.72); margin:16px 0 0; text-wrap:pretty;">{{ f.desc }}</p>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" style="background:{{ cCream }}; padding:clamp(80px,12vh,150px) clamp(20px,6vw,90px);">
+    <div style="max-width:1120px; margin:0 auto;">
+      <div data-reveal style="text-align:center; margin-bottom:44px;">
+        <div style="font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:{{ cGold }}; margin-bottom:16px;">{{ catEyebrow }}</div>
+        <h2 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(38px,6.5vw,80px); line-height:1; margin:0; color:{{ cInk }}; letter-spacing:{{ dispLs }}; text-transform:{{ dispTt }};">{{ catTitle }}</h2>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(14px,2.4vw,34px); border-bottom:1px solid rgba(23,19,15,.12); margin-bottom:34px;">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+          <button onClick="{{ c.on }}" style="background:none; border:none; cursor:pointer; padding:12px 2px; font-family:'Jost',sans-serif; font-size:13px; letter-spacing:.16em; text-transform:uppercase; position:relative; white-space:nowrap; color:{{ c.col }}; transition:color .3s;">
+            {{ c.label }}
+            <span style="position:absolute; left:0; right:0; bottom:-1px; height:2px; background:{{ cGold }}; transform:scaleX({{ c.bar }}); transition:transform .32s ease; transform-origin:center;"></span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex; justify-content:center; margin-bottom:44px;">
+        <div style="position:relative; width:min(360px,100%);">
+          <input value="{{ q }}" onInput="{{ setQ }}" placeholder="{{ searchPlaceholder }}" style="width:100%; padding:12px 16px 12px 40px; border:1px solid rgba(23,19,15,.18); background:#fff; font-size:14px; color:{{ cInk }}; outline:none;">
+          <span style="position:absolute; left:15px; top:50%; transform:translateY(-50%); color:{{ cMuted }}; font-size:15px;">⌕</span>
+        </div>
+      </div>
+
+      <sc-if value="{{ showGroups }}" hint-placeholder-val="{{ false }}">
+        <div data-grid2 style="display:grid; grid-template-columns:1fr; gap:clamp(30px,4vw,56px);">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+            <div>
+              <div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid rgba(23,19,15,.14); padding-bottom:10px; margin-bottom:16px;">
+                <h4 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:20px; letter-spacing:.08em; text-transform:uppercase; margin:0; color:{{ cInk }};">{{ g.group }}</h4>
+                <span style="font-family:{{ fSerif }}; font-style:italic; font-size:16px; color:{{ cGold }};">{{ g.note }}</span>
+              </div>
+              <sc-for list="{{ g.items }}" as="d" hint-placeholder-count="4">
+                <div style="display:flex; align-items:baseline; gap:8px; padding:7px 0; font-size:15px; color:{{ cBody }};">
+                  <span style="letter-spacing:.04em;">{{ d.n }}</span>
+                  <span style="flex:1; border-bottom:1px dotted rgba(23,19,15,.28); transform:translateY(-4px);"></span>
+                  <span style="color:{{ cMuted }};">{{ d.p }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showItems }}" hint-placeholder-val="{{ true }}">
+        <div data-grid2 style="display:grid; grid-template-columns:1fr; gap:clamp(20px,3vw,40px) clamp(36px,5vw,72px);">
+          <sc-for list="{{ items }}" as="m" hint-placeholder-count="8">
+            <div>
+              <div style="display:flex; align-items:baseline; gap:10px;">
+                <h4 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(16px,1.8vw,19px); letter-spacing:.09em; text-transform:uppercase; margin:0; color:{{ cInk }};">{{ m.name }}</h4>
+                <span style="flex:1; border-bottom:1px dotted rgba(23,19,15,.28); transform:translateY(-4px);"></span>
+                <span style="font-family:{{ fDisplay }}; font-size:18px; color:{{ cGold }}; white-space:nowrap;">{{ m.price }}</span>
+              </div>
+              <p style="font-family:{{ fSerif }}; font-size:17px; line-height:1.45; color:{{ cBody }}; margin:8px 0 0; text-wrap:pretty;">{{ m.desc }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <p style="text-align:center; font-family:{{ fSerif }}; font-style:italic; font-size:22px; color:{{ cMuted }}; padding:30px 0;">Nothing matches “{{ q }}”. Try another search.</p>
+      </sc-if>
+
+      <p style="text-align:center; font-family:{{ fSerif }}; font-style:italic; font-size:17px; color:{{ cMuted }}; margin-top:52px;">{{ catNote }}</p>
+    </div>
+  </section>
+
+  <section style="position:relative; padding:clamp(80px,13vh,150px) clamp(20px,6vw,90px); background:{{ cDark }}; overflow:hidden;">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ promoImg }}" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.16;">
+    <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(13,11,10,.9), rgba(13,11,10,.55));"></div>
+    <div data-reveal style="position:relative; max-width:820px; margin:0 auto; text-align:center; color:#f7f2ea;">
+      <div style="font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:{{ cGoldL }}; margin-bottom:20px;">{{ promoEyebrow }}</div>
+      <h2 style="margin:0; line-height:.92;">
+        <span style="display:block; font-family:{{ fDisplay }}; font-style:italic; font-weight:{{ dispWt }}; font-size:clamp(46px,9vw,104px);">{{ promoWord1 }}</span>
+        <span style="display:block; font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; letter-spacing:.16em; font-size:clamp(24px,5vw,54px); margin-top:6px;">{{ promoWord2 }}</span>
+      </h2>
+      <p style="font-family:{{ fSerif }}; font-style:italic; font-size:clamp(24px,3.4vw,40px); color:#fff; margin:30px 0 8px;">{{ promoOffer }}</p>
+      <p style="font-size:13px; letter-spacing:.32em; text-transform:uppercase; color:rgba(247,242,234,.8); margin:0;">{{ promoWhen }}</p>
+    </div>
+  </section>
+
+  <section id="gallery" style="background:{{ cGalleryBg }}; padding:clamp(80px,12vh,150px) clamp(16px,4vw,64px);">
+    <div style="max-width:1320px; margin:0 auto;">
+      <div data-reveal style="text-align:center; margin-bottom:clamp(44px,6vw,72px);">
+        <div style="font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:{{ cGold }}; margin-bottom:16px;">{{ galEyebrow }}</div>
+        <h2 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(34px,5vw,60px); line-height:1.05; margin:0; color:#f7f2ea;">{{ galTitle }}</h2>
+      </div>
+      <div data-gallery style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,1.4vw,18px);">
+        <sc-for list="{{ galleryImgs }}" as="g" hint-placeholder-count="6">
+          <button onClick="{{ openImg }}" data-img="{{ g.src }}" data-imgalt="{{ g.alt }}" style="display:block; width:100%; aspect-ratio:3/4; padding:0; border:none; background:none; cursor:pointer; overflow:hidden;">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ g.src }}" alt="{{ g.alt }}" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s cubic-bezier(.2,.7,.2,1), filter .5s; filter:brightness(.95);" style-hover="transform:scale(1.05); filter:brightness(1.05);">
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:{{ cCream }}; padding:clamp(80px,12vh,150px) clamp(20px,6vw,90px);">
+    <div style="max-width:1140px; margin:0 auto;">
+      <div data-reveal style="text-align:center; margin-bottom:clamp(44px,6vw,68px);">
+        <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:14px;">
+          <span style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:44px; color:{{ cInk }}; line-height:1;">{{ revScore }}</span>
+          <span style="color:{{ cGold }}; font-size:22px; letter-spacing:4px;">★★★★★</span>
+        </div>
+        <div style="font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:{{ cMuted }};">{{ revMeta }}</div>
+      </div>
+      <div data-grid3 style="display:grid; grid-template-columns:1fr; gap:clamp(24px,3vw,36px);">
+        <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+          <div data-reveal style="background:#fff; padding:clamp(28px,3vw,40px); border:1px solid rgba(23,19,15,.08); display:flex; flex-direction:column;">
+            <span style="color:{{ cGold }}; font-size:15px; letter-spacing:3px; margin-bottom:18px;">★★★★★</span>
+            <p style="font-family:{{ fSerif }}; font-size:clamp(19px,2.1vw,23px); line-height:1.55; color:{{ cBody }}; margin:0 0 24px; flex:1; text-wrap:pretty;">“{{ r.text }}”</p>
+            <div style="font-size:14px; letter-spacing:.08em; color:{{ cInk }}; font-weight:500;">{{ r.name }}</div>
+            <div style="font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:{{ cMuted }}; margin-top:4px;">{{ r.meta }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="background:{{ cDark }}; color:#f7f2ea; padding:clamp(80px,12vh,150px) clamp(20px,6vw,90px) 0;">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div data-flexrow style="display:grid; grid-template-columns:1fr; gap:clamp(40px,5vw,70px); align-items:start;">
+        <div data-reveal>
+          <div style="font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:{{ cGold }}; margin-bottom:18px;">{{ locEyebrow }}</div>
+          <h2 style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:clamp(34px,5vw,58px); line-height:1.05; margin:0 0 34px;">{{ locTitle }}</h2>
+          <div style="margin-bottom:30px;">
+            <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:{{ cMuted }}; margin-bottom:8px;">Find Us</div>
+            <a href="{{ mapsLink }}" target="_blank" rel="noopener" style="font-family:{{ fSerif }}; font-size:22px; color:#f7f2ea; line-height:1.4;">{{ address }}</a>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:30px 50px; margin-bottom:36px;">
+            <div>
+              <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:{{ cMuted }}; margin-bottom:8px;">Call</div>
+              <a href="{{ phoneHref }}" style="font-family:{{ fSerif }}; font-size:22px; color:#f7f2ea;">{{ phone }}</a>
+            </div>
+            <div>
+              <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:{{ cMuted }}; margin-bottom:8px;">Follow</div>
+              <a href="{{ socialUrl }}" target="_blank" rel="noopener" style="font-family:{{ fSerif }}; font-size:22px; color:#f7f2ea;">{{ social }}</a>
+            </div>
+          </div>
+          <div style="margin-bottom:36px;">
+            <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:{{ cMuted }}; margin-bottom:14px;">Hours</div>
+            <div style="display:grid; grid-template-columns:1fr auto; gap:9px 20px; max-width:340px; font-size:15px; color:rgba(247,242,234,.85);">
+              <sc-for list="{{ hours }}" as="h" hint-placeholder-count="2">
+                <span>{{ h.d }}</span>
+                <span style="color:{{ cGoldL }}; text-align:right;">{{ h.t }}</span>
+              </sc-for>
+            </div>
+          </div>
+          <a href="{{ ctaUrl }}" target="_blank" rel="noopener" style="display:inline-block; padding:16px 42px; background:{{ cGold }}; color:#0d0b0a; font-size:13px; letter-spacing:.22em; text-transform:uppercase; font-weight:500;">{{ ctaLabel }}</a>
+        </div>
+        <div data-reveal>
+          <iframe src="{{ mapUrl }}" title="Map" loading="lazy" style="width:100%; height:clamp(360px,46vw,540px); border:0; filter:grayscale(1) invert(.92) contrast(.9); display:block;"></iframe>
+        </div>
+      </div>
+      <footer style="margin-top:clamp(70px,9vw,120px); border-top:1px solid rgba(255,255,255,.16); padding:40px 0 100px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+        <div style="font-family:{{ fDisplay }}; font-weight:{{ dispWt }}; font-size:22px; letter-spacing:.24em; padding-left:.24em; color:#f7f2ea;">{{ bName }}</div>
+        <div style="font-size:12px; letter-spacing:.14em; color:{{ cMuted }}; text-transform:uppercase;">{{ footMeta }}</div>
+        <div style="display:flex; gap:24px;">
+          <a href="{{ socialUrl }}" target="_blank" rel="noopener" style="font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:{{ cGoldL }};">Social</a>
+          <a href="{{ ctaUrl }}" target="_blank" rel="noopener" style="font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:{{ cGoldL }};">{{ ctaShort }}</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed; inset:0; z-index:90; background:rgba(8,7,6,.94); display:flex; align-items:center; justify-content:center; padding:clamp(16px,4vw,60px); cursor:zoom-out;">
+      <button onClick="{{ closeLightbox }}" aria-label="Close" style="position:absolute; top:24px; right:28px; background:none; border:none; color:#f7f2ea; font-size:38px; font-weight:300; cursor:pointer; line-height:1;">&times;</button>
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ lightbox.src }}" alt="{{ lightbox.alt }}" style="max-width:100%; max-height:90vh; object-fit:contain;">
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;preset&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;restaurant&quot;,&quot;medspa&quot;,&quot;fitness&quot;,&quot;legal&quot;],&quot;default&quot;:&quot;restaurant&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prospect&quot;},&quot;defaultHero&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;],&quot;default&quot;:&quot;a&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prospect&quot;},&quot;showSwitchers&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prospect&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#b0894d&quot;,&quot;#9c8265&quot;,&quot;#c8442f&quot;,&quot;#9a7b45&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prospect&quot;}}">
+class Component extends DCLogic {
+  state = { preset:null, hero:null, cat:null, q:'', navOpen:false, lightbox:null, switchOpen:false };
+
+  // ---------- placeholder image generator ----------
+  ph(label, bg, fg, w, h){
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+      + '<rect width="100%" height="100%" fill="'+bg+'"/>'
+      + '<rect x="12" y="12" width="'+(w-24)+'" height="'+(h-24)+'" fill="none" stroke="'+fg+'" stroke-opacity=".35"/>'
+      + '<text x="34" y="'+(h-52)+'" fill="'+fg+'" fill-opacity=".75" font-family="Helvetica,sans-serif" font-size="'+Math.round(Math.min(w,h)/26)+'" letter-spacing="5">'+label+'</text>'
+      + '<text x="34" y="'+(h-24)+'" fill="'+fg+'" fill-opacity=".42" font-family="Helvetica,sans-serif" font-size="'+Math.round(Math.min(w,h)/34)+'" letter-spacing="4">DROP PHOTO HERE</text>'
+      + '</svg>';
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+  }
+
+  presets(){
+    const P = {};
+
+    P.restaurant = {
+      label:'Restaurant',
+      brand:{ name:'FLORA', tagline:'A dining experience centered around beauty, quality and moments shared over exceptional coffee and brunch.', est:'EST. 2026' },
+      pal:{ dark:'#0d0b0a', cream:'#fbf8f3', gold:'#b0894d', goldL:'#c9a86a', ink:'#17130f', body:'#4a4038', muted:'#8a7d6f', gallery:'#111' },
+      type:{ display:"'Bodoni Moda',serif", serif:"'Cormorant Garamond',serif", ls:'.05em', tt:'none', wt:'500' },
+      cta:{ label:'Reserve a Table', short:'Reserve', url:'https://www.opentable.com/r/flora-brunch-and-cafe-mcallen', secondary:'Explore the Menu' },
+      nav:[['#catalog','Menu'],['#story','Experience'],['#gallery','The Space'],['#visit','Visit']],
+      heroKicker:'Contemporary Mexican Brunch · McAllen, Texas',
+      heroImgs:[['assets/cheers-mural.jpg','Guests toasting in front of the floral mural'],['assets/french-toast.jpg','Brioche French toast with berries'],['assets/interior-wisteria.jpg','White wisteria over the dining room'],['assets/chilaquiles-spread.jpg','Chilaquiles brunch spread']],
+      story:{ eyebrow:'The Flora Philosophy', title:'Where every plate is meant to be admired.',
+        paras:['Set beneath a canopy of white wisteria, Flora reimagines the Mexican brunch as something to linger over — gold cutlery, marble tables, and a bloom of fresh flowers at every seat.',
+          'From chilaquiles and enchiladas suizas to red velvet pancakes and lavender lattes, each dish is plated with the same care you\u2019d give a bouquet.',
+          'Our kitchen leans into contemporary Mexican flavor while the espresso bar pours signature lavender, pistachio and mazapán lattes worth the drive alone.'],
+        pull:'Beauty, quality, and moments shared — that\u2019s the Flora promise.',
+        stats:[['5.0','Google Rating'],['7–7','Open Daily'],['$5','Mimosa Hour']],
+        img1:['assets/menu-book.jpg','Flora menu book beside a plated dish'], img2:['assets/interior-tables.jpg','Marble tables and velvet chairs'] },
+      feat:{ eyebrow:'Worth the Reservation', title:'Signature Blooms', items:[
+        ['assets/french-toast.jpg','Brioche French Toast','$13','Thick-cut brioche, powdered sugar, fresh berries and a drizzle of syrup.'],
+        ['assets/birria-avocado.jpg','Filet Aguachile','$25','Thinly sliced filet in the chef\u2019s soy sauce, crowned with an avocado rose.'],
+        ['assets/pistachio-latte.jpg','Pistachio Latte','$9','House specialty latte, pistachio-crusted rim, alongside a caramel-pecan roll.'] ] },
+      cat:{ eyebrow:'Breakfast · Lunch · All Day', title:'The Menu', search:'Search the menu…',
+        note:'Pastries handcrafted in house. Menudo & barbacoa served weekends only.',
+        cats:[
+          ['breakfast','Breakfast',[['Flora Pancakes',13,'Red velvet pancakes with white chocolate chips and cream cheese glaze.'],['Chilaquiles',15,'Crispy tortilla chips in red or green salsa with two eggs and crema.'],['Bloom Breakfast',16,'Two eggs any style, pancakes, bacon, sausage and breakfast potatoes.'],['Avocado Toast',13,'Sliced avocado on a toasted croissant with chili flakes and microgreens.'],['Egg Benedict',16,'Poached eggs, prosciutto, smoked salmon, avocado and hollandaise.'],['Steak & Egg',26,'Grilled 12 oz ribeye with eggs and seasoned breakfast potatoes.']]],
+          ['lunch','Lunch',[['Bloom Salad',14,'Fresh greens with seasonal fruit, candied nuts and house vinaigrette.'],['Cheeseburger',19,'Beef patty, melted cheese, lettuce, tomato and house sauce on brioche.'],['Tacos de Fajita',18,'Three fajita tacos with papas bravas and roasted bone marrow.'],['Enchiladas Suizas',15,'Four rolled tortillas with chicken, creamy green salsa and melted cheese.'],['Carbonara',15,'Pasta in a rich parmesan sauce with crispy bacon and cracked pepper.']]],
+          ['healthy','Healthy Edit',[['Protein Bowl',18,'Grilled chicken or steak over jasmine rice with seasonal vegetables.'],['Crispy Salmon Bowl',20,'Crispy salmon over steamed rice with avocado, cucumber and edamame.'],['Fruit Bowl',10,'Greek vanilla yogurt with berries, seasonal fruit, granola and coconut.']]] ],
+        groups:['drinks','Coffee & Drinks',[
+          ['Signature Lattes','each $9',[['Flora Lavender'],['Pistachio'],['Mazapán'],['Churro'],['Lotus Biscoff']]],
+          ['Matcha · hot or iced','each $8',[['Strawberry Matcha'],['Coconut Matcha'],['Lavender Matcha']]],
+          ['Coffee','',[['Americano','$3.50'],['Latte','$6'],['Cappuccino','$6'],['Espresso','$5']]],
+          ['Refreshers','',[['House Lemonade','$3.75'],['Jamaica','$3.75'],['Fiji Water','$4']]] ]] },
+      promo:{ img:'assets/coffee-flatlay.jpg', eyebrow:'The Daily Ritual', w1:'Mimosa', w2:'SOCIAL HOUR', offer:'Enjoy $5 mimosas', when:'Monday – Thursday · 11am – 3pm' },
+      gal:{ eyebrow:'Step Inside', title:'The Space & The Plates', imgs:[
+        ['assets/interior-wisteria.jpg','Wisteria over the dining room'],['assets/biscoff-flatlay.jpg','Biscoff latte and dessert'],['assets/steak-bowl.jpg','Guest enjoying a steak bowl'],
+        ['assets/chilaquiles-spread.jpg','Chilaquiles spread'],['assets/interior-tables.jpg','Marble tables'],['assets/burger.jpg','Cheeseburger with fries'] ] },
+      rev:{ score:'5.0', meta:'Loved on Google · 22 five-star reviews', items:[
+        ['Such a cute restaurant to bring friends and family! The food was really good plus the service is exceptional. 10/10.','Linette A.','Dine in · Breakfast'],
+        ['10/10 service and delicious food — I got the coconut matcha and the protein steak bowl. Reserved my table online and it was ready quick.','Dena S.','Dine in · Brunch'],
+        ['It is just such a beautiful place, and our server was incredible. My experience was nothing short of great.','Ashley D.','Dine in · Brunch'] ] },
+      loc:{ eyebrow:'Plan Your Visit', title:'Come bloom with us.', address:'101 E Expressway 83 Ste 190, McAllen, TX 78501',
+        phone:'(956) 971-7107', social:'@florabrunchandcafe', socialUrl:'https://www.instagram.com/florabrunchandcafe',
+        hours:[['Monday – Saturday','7am – 7pm'],['Sunday','7am – 5pm']], footMeta:'Brunch & Cafe · McAllen, Texas' },
+    };
+
+    P.medspa = {
+      label:'Med Spa',
+      brand:{ name:'LUMIÈRE', tagline:'Advanced aesthetics delivered with a gentle hand — results that look like a better-rested you, never like work.', est:'EST. 2019' },
+      pal:{ dark:'#22322c', cream:'#f7f4f0', gold:'#9c8265', goldL:'#c3aa8b', ink:'#1b2420', body:'#4d564f', muted:'#8b948c', gallery:'#1a241f' },
+      type:{ display:"'Playfair Display',serif", serif:"'Cormorant Garamond',serif", ls:'.09em', tt:'none', wt:'500' },
+      cta:{ label:'Book a Consultation', short:'Book', url:'#visit', secondary:'View Treatments' },
+      nav:[['#catalog','Treatments'],['#story','About'],['#gallery','The Studio'],['#visit','Visit']],
+      heroKicker:'Medical Aesthetics & Wellness · Scottsdale, Arizona',
+      heroImgs:[['assets/medspa-hero-a.jpg','Clinic reception in forest green and brushed brass'],['assets/medspa-hero-b.jpg','Treatment room with white linens and a brass lamp'],['assets/medspa-hero-c.jpg','Sunlit studio lounge with sheer curtains'],['assets/medspa-hero-d.jpg','Brass tray of serums on travertine']],
+      story:{ eyebrow:'Our Approach', title:'Refined, restrained, and always physician-led.',
+        paras:['Lumière was founded on a simple belief: the best aesthetic work is the kind nobody can point to. Every treatment plan begins with a full facial assessment and an honest conversation about what will — and will not — move the needle.',
+          'Our injectors are nurse practitioners with a combined twenty-two years in medical aesthetics, supervised on-site by a board-certified physician.',
+          'From medical-grade facials to collagen-stimulating microneedling, every protocol is built around your skin\u2019s actual biology, not a package upsell.'],
+        pull:'You should look like you on your best day. Nothing more.',
+        stats:[['4.9','Google Rating'],['22','Years Combined'],['6k+','Treatments'] ],
+        img1:['assets/medspa-story-1.jpg','Private consultation nook with bouclé chairs'], img2:['assets/medspa-story-2.jpg','Brass hardware and lacquered cabinetry detail'] },
+      feat:{ eyebrow:'Most Requested', title:'Signature Treatments', items:[
+        ['assets/medspa-feat-1.jpg','The Lumière Facial','$180','Ninety minutes of medical-grade cleansing, enzyme exfoliation, extractions and LED therapy.'],
+        ['assets/medspa-feat-2.jpg','Microneedling + PRF','$650','Collagen induction with your own platelet-rich fibrin for texture, scarring and tone.'],
+        ['assets/medspa-feat-3.jpg','Baby Botox','$12/unit','Micro-dosed neuromodulator that softens movement without freezing expression.'] ] },
+      cat:{ eyebrow:'Face · Body · Wellness', title:'Treatments', search:'Search treatments…',
+        note:'Consultations are complimentary and required before all injectable services.',
+        cats:[
+          ['facials','Facials',[['Signature Facial',180,'Ninety minutes of cleansing, enzyme exfoliation, extractions and LED.'],['HydraGlow',150,'Three-step resurfacing, extraction and hydration in one session.'],['Dermaplane + Peel',165,'Physical exfoliation paired with a light acid peel for instant glow.'],['Back Facial',140,'Deep cleansing and extraction treatment for hard-to-reach skin.']]],
+          ['injectables','Injectables',[['Neuromodulator',12,'Per unit. Softens forehead lines, glabella and crow\u2019s feet.'],['Lip Filler',650,'Hyaluronic acid for subtle volume, definition and hydration.'],['Cheek Filler',750,'Midface restoration for lift and structural support.'],['Sculptra',850,'Per vial. Stimulates your own collagen over three to six months.']]],
+          ['body','Body',[['Laser Hair Removal',120,'Per area, per session. Package pricing available.'],['Body Contouring',400,'Non-invasive fat reduction and skin tightening.'],['Cellulite Therapy',350,'Acoustic wave treatment for smoother texture.']]],
+          ['wellness','Wellness',[['IV Hydration',175,'Custom vitamin infusion for energy, immunity or recovery.'],['B12 Injection',35,'Quick metabolic and energy support.'],['Weight Management',250,'Monthly medically supervised program with labs included.']]] ] },
+      promo:{ img:'assets/medspa-hero-c.jpg', eyebrow:'New Client Offer', w1:'First', w2:'IMPRESSION', offer:'$99 signature facial', when:'New clients · Monday – Wednesday' },
+      gal:{ eyebrow:'Step Inside', title:'The Studio', imgs:[['','Treatment room'],['','Reception lounge'],['','Product wall'],['','Injectable suite'],['','Relaxation area'],['','Studio entrance']] },
+      rev:{ score:'4.9', meta:'Loved on Google · 180+ five-star reviews', items:[
+        ['I have been to four med spas in the valley and this is the only one that told me I did not need a treatment. That honesty earned my trust immediately.','Marisol R.','Injectables'],
+        ['My skin has never looked like this. Three sessions of microneedling and my acne scarring is genuinely gone.','Kendra T.','Microneedling + PRF'],
+        ['Calm, clean, and no pressure to buy packages. The consultation alone was worth the visit.','Alicia M.','Consultation'] ] },
+      loc:{ eyebrow:'Plan Your Visit', title:'Book your consultation.', address:'7014 E Camelback Rd Ste 1420, Scottsdale, AZ 85251',
+        phone:'(480) 555-0142', social:'@lumiereaesthetics', socialUrl:'#',
+        hours:[['Tuesday – Friday','9am – 6pm'],['Saturday','9am – 3pm'],['Sun – Mon','Closed']], footMeta:'Medical Aesthetics · Scottsdale, Arizona' },
+    };
+
+    P.fitness = {
+      label:'Fitness',
+      brand:{ name:'IRONHOUSE', tagline:'Coached strength training in small groups. No mirrors, no music theatrics — just barbells, progress, and people who show up.', est:'EST. 2021' },
+      pal:{ dark:'#0f1115', cream:'#f4f4f2', gold:'#c8442f', goldL:'#e2735c', ink:'#14161a', body:'#3f434a', muted:'#83888f', gallery:'#15181d' },
+      type:{ display:"'Archivo',sans-serif", serif:"'Lora',serif", ls:'-.01em', tt:'uppercase', wt:'800' },
+      cta:{ label:'Claim Free Week', short:'Free Week', url:'#visit', secondary:'See Classes' },
+      nav:[['#catalog','Classes'],['#story','Method'],['#gallery','The Gym'],['#visit','Visit']],
+      heroKicker:'Strength & Conditioning · Austin, Texas',
+      heroImgs:[['assets/fitness-hero-a.jpg','Rows of black power racks at dawn'],['assets/fitness-hero-b.jpg','A single loaded rack in a shaft of daylight'],['assets/fitness-hero-c.jpg','The gym floor in bright morning light'],['assets/fitness-hero-d.jpg','A loaded barbell lit hard from the right']],
+      story:{ eyebrow:'The Method', title:'Progressive overload, coached properly.',
+        paras:['Most gyms sell access. We sell coaching. Every session is programmed in advance, capped at twelve people, and led by a coach who knows your numbers and your history.',
+          'New members start with a movement screen and a strength baseline. From there you follow a twelve-week block built around squat, hinge, press and pull — with accessory work chosen for your weak points, not a whiteboard.',
+          'No lottery workouts. No burpee punishment. Just a plan that compounds.'],
+        pull:'Show up three times a week for a year and you will not recognize your numbers.',
+        stats:[['12','Member Cap'],['3x','Per Week'],['12wk','Training Blocks'] ],
+        img1:['assets/fitness-story-1.jpg','Coaching corner with board and kettlebells'], img2:['assets/fitness-story-2.jpg','Chalked knurling on a steel barbell'] },
+      feat:{ eyebrow:'Start Here', title:'Ways To Train', items:[
+        ['assets/fitness-feat-1.jpg','Small Group Strength','$189/mo','Unlimited coached group sessions, twelve-person cap, full programming included.'],
+        ['assets/fitness-feat-2.jpg','1:1 Personal Training','$95/hr','Fully individualized programming with a dedicated coach and monthly testing.'],
+        ['assets/fitness-feat-3.jpg','Hybrid Membership','$249/mo','Group sessions plus two private coaching sessions each month.'] ] },
+      cat:{ eyebrow:'Schedule · Memberships · Coaching', title:'Classes', search:'Search classes…',
+        note:'First week is free for all local residents. No contracts, cancel anytime.',
+        cats:[
+          ['classes','Classes',[['Barbell Strength',0,'Sixty minutes. Squat, bench, deadlift and press with coached progression.'],['Engine',0,'Forty-five minutes of conditioning on bike, rower and sled.'],['Hypertrophy',0,'Sixty minutes of accessory and volume work for size and durability.'],['Open Gym',0,'Train your own program with a coach on the floor.']]],
+          ['memberships','Memberships',[['Unlimited',189,'Per month. All group sessions, no cap, full programming.'],['Three Per Week',149,'Per month. Twelve sessions monthly, rollover up to four.'],['Drop In',30,'Single session for visiting athletes.'],['Annual',1890,'Twelve months prepaid, two months free.']]],
+          ['coaching','Coaching',[['1:1 Session',95,'One hour of fully individualized coaching.'],['Six Session Pack',510,'Save fifteen percent on private coaching.'],['Remote Programming',120,'Per month. Custom program with weekly video review.'],['Movement Screen',0,'Complimentary for all new members.']]] ] },
+      promo:{ img:'assets/fitness-hero-a.jpg', eyebrow:'New Member Offer', w1:'First', w2:'WEEK FREE', offer:'No card, no contract', when:'Austin residents · New members only' },
+      gal:{ eyebrow:'The Floor', title:'Inside The Gym', imgs:[['','Platform row'],['','Rack area'],['','Conditioning floor'],['','Dumbbell wall'],['','Coaching session'],['','Gym entrance']] },
+      rev:{ score:'5.0', meta:'Loved on Google · 96 five-star reviews', items:[
+        ['I added ninety pounds to my deadlift in six months after five years of spinning my wheels alone. The programming is the difference.','Devin O.','Small Group'],
+        ['The twelve person cap is real and it matters. My coach corrects my setup every single session.','Priya N.','Unlimited Member'],
+        ['I came in intimidated and left with a plan. Nobody made me feel like a beginner.','Sam W.','New Member'] ] },
+      loc:{ eyebrow:'Come Train', title:'Your first week is free.', address:'1904 E 6th St, Austin, TX 78702',
+        phone:'(512) 555-0188', social:'@ironhouseatx', socialUrl:'#',
+        hours:[['Monday – Friday','5am – 8pm'],['Saturday','7am – 12pm'],['Sunday','9am – 12pm']], footMeta:'Strength & Conditioning · Austin, Texas' },
+    };
+
+    P.legal = {
+      label:'Professional',
+      brand:{ name:'HALLORAN', tagline:'A litigation practice built on preparation. We take fewer cases so that every one of them gets tried like it matters.', est:'EST. 2004' },
+      pal:{ dark:'#101a2b', cream:'#f5f6f8', gold:'#9a7b45', goldL:'#c0a067', ink:'#131b28', body:'#414a58', muted:'#7c8695', gallery:'#141e2f' },
+      type:{ display:"'Lora',serif", serif:"'Lora',serif", ls:'.06em', tt:'none', wt:'600' },
+      cta:{ label:'Request Case Review', short:'Contact', url:'#visit', secondary:'Practice Areas' },
+      nav:[['#catalog','Practice Areas'],['#story','The Firm'],['#gallery','Our Office'],['#visit','Contact']],
+      heroKicker:'Trial Attorneys · Charleston, South Carolina',
+      heroImgs:[['assets/legal-hero-a.jpg','Navy conference room with walnut table'],['assets/legal-hero-b.jpg','Law library with brass ladder'],['assets/legal-hero-c.jpg','Sunlit reception with white panelling'],['assets/legal-hero-d.jpg','Historic Charleston facade at golden hour']],
+      story:{ eyebrow:'The Firm', title:'Fewer cases. Deeper preparation.',
+        paras:['Halloran & Vance is a six-attorney litigation firm. We decline more matters than we accept, because a case tried well requires more hours than most firms are willing to spend.',
+          'Our partners have tried more than ninety cases to verdict across state and federal court. When opposing counsel reviews our file, they know a trial date is credible — and that changes what a settlement looks like.',
+          'Every client works directly with a partner. You will never be handed to an associate you have not met.'],
+        pull:'Settlements improve when the other side believes you will try the case.',
+        stats:[['90+','Cases Tried'],['22','Years Practicing'],['6','Attorneys'] ],
+        img1:['assets/legal-story-1.jpg','Partner office with walnut desk and brass lamp'], img2:['assets/legal-story-2.jpg','Walnut table edge and brass lamp detail'] },
+      feat:{ eyebrow:'Where We Focus', title:'Core Practice Areas', items:[
+        ['assets/legal-feat-1.jpg','Commercial Litigation','Hourly','Contract disputes, partnership dissolution and business tort claims in state and federal court.'],
+        ['assets/legal-feat-2.jpg','Catastrophic Injury','Contingency','Serious injury and wrongful death matters, including trucking and premises liability.'],
+        ['assets/legal-feat-3.jpg','Employment Disputes','Hourly','Discrimination, retaliation, wrongful termination and restrictive covenant enforcement.'] ] },
+      cat:{ eyebrow:'Litigation · Counsel · Appeals', title:'Practice Areas', search:'Search practice areas…',
+        note:'Case reviews are complimentary and confidential. Contingency available for qualifying injury matters.',
+        cats:[
+          ['litigation','Litigation',[['Commercial Disputes',0,'Contract, partnership and business tort litigation through verdict.'],['Catastrophic Injury',0,'Serious injury and wrongful death, handled on contingency.'],['Employment Claims',0,'Discrimination, retaliation and wrongful termination matters.'],['Construction Defect',0,'Owner and contractor disputes involving defect and delay.']]],
+          ['counsel','Business Counsel',[['Contract Review',0,'Drafting and negotiation of commercial agreements.'],['Entity Formation',0,'Structuring, operating agreements and governance documents.'],['Risk Assessment',0,'Pre-litigation exposure analysis and strategy.']]],
+          ['appeals','Appeals',[['State Appeals',0,'Briefing and argument before the South Carolina appellate courts.'],['Federal Appeals',0,'Fourth Circuit briefing and oral argument.'],['Post-Trial Motions',0,'JNOV, new trial and remittitur practice.']]] ] },
+      promo:{ img:'assets/legal-hero-b.jpg', eyebrow:'No Obligation', w1:'Case', w2:'REVIEW', offer:'Complimentary and confidential', when:'Response within one business day' },
+      gal:{ eyebrow:'Our Office', title:'Downtown Charleston', imgs:[['','Reception'],['','Conference room'],['','Law library'],['','Partner office'],['','Building exterior'],['','Meeting space']] },
+      rev:{ score:'5.0', meta:'Loved on Google · 41 five-star reviews', items:[
+        ['They told me plainly that my case was worth less than I hoped, then recovered more than they projected. Honest from the first call.','Robert C.','Commercial Dispute'],
+        ['My partner worked the file personally for fourteen months. I never once spoke to someone who had not read the record.','Denise F.','Employment Claim'],
+        ['Opposing counsel settled two weeks before trial. That is not luck, that is preparation.','Thomas B.','Injury Matter'] ] },
+      loc:{ eyebrow:'Get In Touch', title:'Request a case review.', address:'134 Meeting St Ste 500, Charleston, SC 29401',
+        phone:'(843) 555-0119', social:'linkedin.com/company/halloran', socialUrl:'#',
+        hours:[['Monday – Friday','8:30am – 5:30pm'],['Saturday','By appointment'],['Sunday','Closed']], footMeta:'Attorneys at Law · Charleston, South Carolina' },
+    };
+    return P;
+  }
+
+  componentDidMount(){
+    this._onScroll = () => { this._nav(); this._sweep(); };
+    window.addEventListener('scroll', this._onScroll, { passive:true });
+    this._io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ this._show(e.target); this._io.unobserve(e.target); } }); }, { threshold:.12 });
+    this._onResize = () => this._resp();
+    window.addEventListener('resize', this._onResize, { passive:true });
+    this._sync();
+  }
+  componentDidUpdate(){
+    this._sync();
+    document.querySelectorAll('[data-reveal][data-shown="1"]').forEach(el=>{ el.style.opacity='1'; el.style.transform='none'; });
+  }
+  componentWillUnmount(){
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onResize);
+    this._io && this._io.disconnect();
+  }
+  _sync(){ this._imgs(); this._nav(); this._reveal(); this._resp(); this._sweep(); }
+  _imgs(){
+    document.querySelectorAll('img[data-src]').forEach(el=>{
+      const v = el.getAttribute('data-src');
+      if(v && v.indexOf('{{') === -1 && el.getAttribute('src') !== v) el.setAttribute('src', v);
+    });
+  }
+
+  _show(el){ el.style.opacity='1'; el.style.transform='none'; el.dataset.shown='1'; }
+  _sweep(){
+    document.querySelectorAll('[data-reveal]:not([data-shown])').forEach(el=>{
+      const r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight*.92 && r.bottom > 0) this._show(el);
+    });
+  }
+  _reveal(){
+    document.querySelectorAll('[data-reveal]').forEach(el=>{
+      if(el.dataset.revInit) return;
+      el.dataset.revInit='1';
+      el.style.transition='opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)';
+      if(el.getBoundingClientRect().top < window.innerHeight*.9) this._show(el);
+      else { el.style.opacity='0'; el.style.transform='translateY(26px)'; this._io.observe(el); }
+    });
+  }
+  _nav(){
+    const nav = document.getElementById('tNav');
+    if(!nav) return;
+    const s = window.scrollY > 60;
+    nav.style.background = s ? 'rgba(11,9,8,.92)' : 'linear-gradient(180deg, rgba(10,9,8,.68) 0%, rgba(10,9,8,.34) 58%, rgba(10,9,8,0) 100%)';
+    nav.style.backdropFilter = s ? 'blur(10px)' : 'none';
+    nav.style.webkitBackdropFilter = s ? 'blur(10px)' : 'none';
+    nav.style.padding = s ? '14px clamp(20px,5vw,64px)' : '22px clamp(20px,5vw,64px)';
+  }
+  _resp(){
+    const wide = window.innerWidth >= 900, mid = window.innerWidth >= 720;
+    const set = (sel, prop, v) => document.querySelectorAll(sel).forEach(el=> el.style[prop] = v);
+    set('[data-navlink]','display', wide?'inline-flex':'none');
+    set('[data-navcta]','display', wide?'inline-flex':'none');
+    set('[data-navburger]','display', wide?'none':'flex');
+    set('[data-flexrow]','gridTemplateColumns', wide?'1.05fr .95fr':'1fr');
+    set('[data-grid3]','gridTemplateColumns', wide?'1fr 1fr 1fr':(mid?'1fr 1fr':'1fr'));
+    set('[data-grid2]','gridTemplateColumns', mid?'1fr 1fr':'1fr');
+    set('[data-gallery]','gridTemplateColumns', wide?'repeat(3,1fr)':'repeat(2,1fr)');
+    set('[data-herob]','gridTemplateColumns', wide?'1.05fr .95fr':'1fr');
+    set('[data-herob-img]','order', wide?'0':'-1');
+    const short = window.innerHeight < 680;
+    document.querySelectorAll('[data-heroh1]').forEach(el=>{
+      if(!el.dataset.fs) el.dataset.fs = el.style.fontSize;
+      el.style.fontSize = short ? 'clamp(40px,8.5vw,84px)' : el.dataset.fs;
+    });
+  }
+
+  setPreset = (k) => { this.setState({ preset:k, cat:null, q:'', lightbox:null }); window.scrollTo(0,0); };
+  setHero = (k) => this.setState({ hero:k });
+  toggleSwitch = () => this.setState(s=>({ switchOpen:!s.switchOpen }));
+  toggleNav = () => this.setState(s=>({ navOpen:!s.navOpen }));
+  closeNav = () => this.setState({ navOpen:false });
+  setCat = (id) => this.setState({ cat:id, q:'' });
+  setQ = (e) => this.setState({ q:e.target.value });
+  closeLightbox = () => this.setState({ lightbox:null });
+  openImg = (e) => { const b=e.currentTarget; if(b.dataset.img) this.setState({ lightbox:{ src:b.dataset.img, alt:b.dataset.imgalt } }); };
+
+  renderVals(){
+    const P = this.presets();
+    const pk = this.state.preset || this.props.preset || 'restaurant';
+    const d = P[pk] || P.restaurant;
+    const pal = Object.assign({}, d.pal);
+    if(this.props.accent) pal.gold = this.props.accent;
+    const t = d.type;
+    const heroKey = this.state.hero || this.props.defaultHero || 'a';
+    const money = (n) => n === 0 ? '' : '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+    const sw = this.props.showSwitchers !== false;
+
+    // images: real paths for restaurant, generated placeholders elsewhere
+    const img = (pair, label, w, h) => (pair && pair[0]) ? pair[0] : this.ph(label, pal.dark, pal.goldL, w, h);
+    const heroPairs = d.heroImgs || [];
+    const heroSrc = (i, label) => img(heroPairs[i], label, 1600, 1000);
+    const heroAlt = (i, fb) => (heroPairs[i] && heroPairs[i][1]) || fb;
+
+    // catalog
+    const catDefs = d.cat.cats.map(c=>({ id:c[0], label:c[1], items:c[2] }));
+    if(d.cat.groups) catDefs.push({ id:d.cat.groups[0], label:d.cat.groups[1], groups:d.cat.groups[2] });
+    const activeId = this.state.cat || catDefs[0].id;
+    const q = this.state.q.trim().toLowerCase();
+    const searching = q.length > 0;
+
+    let items = [], groups = [];
+    if(searching){
+      catDefs.forEach(c=>{ (c.items||[]).forEach(m=>{ if((m[0]+' '+m[2]).toLowerCase().includes(q)) items.push(m); }); });
+      items = items.map(m=>({ name:m[0], price:money(m[1]), desc:m[2] }));
+    } else {
+      const active = catDefs.find(c=>c.id===activeId) || catDefs[0];
+      if(active.groups){
+        groups = active.groups.map(g=>({ group:g[0], note:g[1], items:g[2].map(x=>({ n:x[0], p:x[1]||'' })) }));
+      } else {
+        items = (active.items||[]).map(m=>({ name:m[0], price:money(m[1]), desc:m[2] }));
+      }
+    }
+
+    const cats = catDefs.map(c=>{
+      const on = !searching && c.id===activeId;
+      return { id:c.id, label:c.label, on:()=>this.setCat(c.id), col: on?pal.ink:pal.muted, bar: on?'1':'0' };
+    });
+
+    const mk = (list, keys) => list.map(a=>{ const o={}; keys.forEach((k,i)=>o[k]=a[i]); return o; });
+
+    return {
+      // palette + type
+      cDark:pal.dark, cCream:pal.cream, cGold:pal.gold, cGoldL:pal.goldL, cInk:pal.ink, cBody:pal.body, cMuted:pal.muted, cGalleryBg:pal.gallery,
+      fDisplay:t.display, fSerif:t.serif, dispLs:t.ls, dispTt:t.tt, dispWt:t.wt,
+      // brand + nav
+      bName:d.brand.name, bTagline:d.brand.tagline, bEst:d.brand.est,
+      navItems:d.nav.map(n=>({ href:n[0], label:n[1] })),
+      ctaUrl:d.cta.url, ctaLabel:d.cta.label, ctaShort:d.cta.short, ctaSecondary:d.cta.secondary,
+      navOpen:this.state.navOpen, toggleNav:this.toggleNav, closeNav:this.closeNav,
+      // switchers
+      showSwitchers: sw,
+      switchOpen: sw && this.state.switchOpen,
+      toggleSwitch: this.toggleSwitch,
+      switchSummary: (d.label || '') + ' · Hero ' + heroKey.toUpperCase(),
+      heroPadB: sw ? '72px' : '0px',
+      heroPadBSplit: sw ? '104px' : 'clamp(40px,7vw,100px)',
+      heroPadC: '40px',
+      presetOptions: Object.keys(P).map(k=>({ label:P[k].label, on:()=>this.setPreset(k),
+        bg: k===pk ? pal.gold : 'transparent', col: k===pk ? '#0d0b0a' : '#f7f2ea' })),
+      heroOptions: [['a','A · Full'],['b','B · Split'],['c','C · Light'],['d','D · Corner']].map(o=>({
+        label:o[1], on:()=>this.setHero(o[0]),
+        bg: heroKey===o[0] ? pal.gold : 'transparent', col: heroKey===o[0] ? '#0d0b0a' : '#f7f2ea' })),
+      heroA:heroKey==='a', heroB:heroKey==='b', heroC:heroKey==='c', heroD:heroKey==='d',
+      heroKicker:d.heroKicker,
+      heroImgA:heroSrc(0,'HERO'), heroAltA:heroAlt(0,'Hero image'),
+      heroImgB:heroSrc(1,'HERO'), heroAltB:heroAlt(1,'Hero image'),
+      heroImgC:heroSrc(2,'HERO'), heroAltC:heroAlt(2,'Hero image'),
+      heroImgD:heroSrc(3,'HERO'), heroAltD:heroAlt(3,'Hero image'),
+      // story
+      storyEyebrow:d.story.eyebrow, storyTitle:d.story.title, storyPull:d.story.pull,
+      storyParas:d.story.paras.map(t=>({ t })),
+      stats:d.story.stats.map(s=>({ v:s[0], l:s[1] })),
+      storyImg1:img(d.story.img1,'INTERIOR',900,700), storyAlt1:(d.story.img1&&d.story.img1[1])||'Interior',
+      storyImg2:img(d.story.img2,'DETAIL',900,500), storyAlt2:(d.story.img2&&d.story.img2[1])||'Detail',
+      // featured
+      featEyebrow:d.feat.eyebrow, featTitle:d.feat.title,
+      featured:d.feat.items.map(f=>({ src: f[0] || this.ph('FEATURED', pal.dark, pal.goldL, 800, 900), name:f[1], price:f[2], desc:f[3] })),
+      // catalog
+      catEyebrow:d.cat.eyebrow, catTitle:d.cat.title, searchPlaceholder:d.cat.search, catNote:d.cat.note,
+      cats, items, groups, q:this.state.q, setQ:this.setQ,
+      showItems: !searching ? items.length>0 : items.length>0,
+      showGroups: !searching && groups.length>0,
+      noResults: searching && items.length===0,
+      // promo
+      promoImg: d.promo.img || this.ph('PROMO', pal.dark, pal.goldL, 1600, 700),
+      promoEyebrow:d.promo.eyebrow, promoWord1:d.promo.w1, promoWord2:d.promo.w2, promoOffer:d.promo.offer, promoWhen:d.promo.when,
+      // gallery
+      galEyebrow:d.gal.eyebrow, galTitle:d.gal.title,
+      galleryImgs:d.gal.imgs.map(g=>({ src: g[0] || this.ph('GALLERY', pal.gallery, pal.goldL, 750, 1000), alt:g[1] })),
+      // reviews
+      revScore:d.rev.score, revMeta:d.rev.meta, reviews:mk(d.rev.items,['text','name','meta']),
+      // location
+      locEyebrow:d.loc.eyebrow, locTitle:d.loc.title, address:d.loc.address, phone:d.loc.phone,
+      phoneHref:'tel:'+d.loc.phone.replace(/[^0-9+]/g,''),
+      social:d.loc.social, socialUrl:d.loc.socialUrl, footMeta:d.loc.footMeta,
+      hours:d.loc.hours.map(h=>({ d:h[0], t:h[1] })),
+      mapsLink:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.loc.address),
+      mapUrl:'https://maps.google.com/maps?q='+encodeURIComponent(d.loc.address)+'&t=&z=15&ie=UTF8&iwloc=&output=embed',
+      // lightbox
+      lightbox:this.state.lightbox, openImg:this.openImg, closeLightbox:this.closeLightbox,
+    };
+  }
+}
+</script>
+</body>
+</html>

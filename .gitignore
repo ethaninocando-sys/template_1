@@ -1,0 +1,6 @@
+# Raw client photo drops — process into assets/ before committing
+uploads/
+
+# OS cruft
+.DS_Store
+Thumbs.db
